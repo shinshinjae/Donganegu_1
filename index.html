@@ -154,7 +154,7 @@ textarea{width:100%;min-height:76px;padding:10px;border:1px solid #cfd6e0;border
 <script>
 'use strict';
 /* admin.html v2.2 — v2.1 + 만족도 조사 링크 클릭(설문) 표시 : 요약 카드 · 필터 · 목록 열 · 상세 창 · 시간순 기록 · 통계 · CSV */
-const SERVER_URL='';   // ★ 게임프로그램에 넣은 것과 같은 Apps Script 웹 앱 주소
+const SERVER_URL='https://script.google.com/macros/s/AKfycbzrh-W9T_82uOdn7gdiVMuJci9vp4ncWzoRWE2iXV1m9oniB0JMksqv15yeyRy0Cnw8Zg/exec';   // ★ 게임프로그램에 넣은 것과 같은 Apps Script 웹 앱 주소
 const $=id=>document.getElementById(id),LABEL={done:'완료',run:'진행 중',fail:'실패',stop:'중단'},CHIP={all:'전체',chk:'확인 필요',srv:'설문 클릭'},ZONES=['동래읍성','동래시장','온천천','자원봉사센터'];
 const QT=['자원봉사의 자발성','책임감 있는 봉사자','무보수성','비밀유지 의무','해서는 안 되는 행동','자원봉사에 대한 설명','자원봉사의 가장 중요한 가치','봉사자와 지역사회의 성장','과정과 태도 (O/X)','의미와 거리가 먼 것',
  '1365 포털 신청 방법','참여가 어려워졌을 때','봉사활동 선택 기준','업사이클','장애인 지원 봉사','사고 발생 시 먼저 할 일','안전 수칙','안전보다 봉사? (O/X)','사용법을 모르는 도구','자원봉사의 책임'];
