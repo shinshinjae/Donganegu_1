@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3f5f8;--panel:#fff;--panel2:#f6f8fb;--line:#dfe4ec;--ink:#1d2433;--sub:#5f6b7d;
- --mint:#16b388;--mintT:#0a7a5c;--red:#e5484d;--redT:#c2262f;--amber:#f5a524;--amberT:#9a5b00;--sky:#3b82f6;--skyT:#1d5fd1;
+ --mint:#16b388;--mintT:#0a7a5c;--red:#e5484d;--redT:#c2262f;--amber:#f5a524;--amberT:#9a5b00;--sky:#3b82f6;--skyT:#1d5fd1;--vio:#8b5cf6;--vioT:#6d28d9;
  --mono:"Chakra Petch","Noto Sans KR",sans-serif;--sh:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08)}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:15px/1.55 "Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif}
@@ -31,9 +31,9 @@ h1{margin:4px 0 0;font-size:24px;font-weight:900}h2{margin:0 0 4px;font-size:17p
 #login{max-width:420px;margin:12vh auto 0;padding:26px}#login h2{margin:6px 0 16px;font-size:20px}
 .pw{display:flex;gap:6px;margin-bottom:10px}.pw input{flex:1;min-width:0;padding:12px 14px;border:1px solid #cfd6e0;border-radius:8px;background:#fff;font-size:16px}
 .msg{min-height:22px;margin-bottom:8px;color:var(--redT);font-size:14px;font-weight:700}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
-.card{padding:13px 15px}.card b{display:block;font:700 26px/1.2 var(--mono)}.card span{color:var(--sub);font-size:13px}
-.card.done b{color:var(--mintT)}.card.run b{color:var(--skyT)}.card.fail b{color:var(--redT)}.card.chk b{color:var(--amberT)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
+.card{padding:13px 15px}.card b{display:block;font:700 26px/1.2 var(--mono)}.card span{color:var(--sub);font-size:13px}.card[title]{cursor:help}
+.card.done b{color:var(--mintT)}.card.run b{color:var(--skyT)}.card.fail b{color:var(--redT)}.card.chk b{color:var(--amberT)}.card.srv b{color:var(--vioT)}
 .tabs{display:flex;gap:4px;margin-bottom:12px;border-bottom:1px solid var(--line)}
 .tab{padding:10px 18px;border:0;border-bottom:2px solid transparent;background:none;color:var(--sub);font-weight:700;cursor:pointer}
 .tab[aria-selected="true"]{color:var(--mintT);border-bottom-color:var(--mint)}
@@ -42,7 +42,7 @@ h1{margin:4px 0 0;font-size:24px;font-weight:900}h2{margin:0 0 4px;font-size:17p
 .chip{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--sub);font-size:13px;font-weight:700;cursor:pointer}
 .chip.on{border-color:var(--mintT);color:var(--mintT);background:#e7f8f2}
 .tbl{overflow:auto;max-height:68vh}
-table{width:100%;min-width:880px;border-collapse:collapse}
+table{width:100%;min-width:940px;border-collapse:collapse}
 th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;font-size:14px}
 th{position:sticky;top:0;z-index:1;background:var(--panel2);color:var(--sub);font-size:12px}
 tbody tr[data-id]{cursor:pointer}tbody tr[data-id]:hover{background:#f2fbf8}
@@ -51,7 +51,7 @@ td small{margin-left:6px;color:var(--sub)}
 .st{display:inline-block;padding:2px 10px;border:1px solid;border-radius:999px;font-size:12px;font-weight:700}
 .st.done{color:var(--mintT);background:#e7f8f2}.st.run{color:var(--skyT);background:#e9f1ff}.st.fail{color:var(--redT);background:#fdecee}.st.stop{color:var(--sub);background:#f0f2f5}
 .pg{display:inline-block;width:70px;height:6px;margin-right:6px;vertical-align:middle;border-radius:3px;overflow:hidden;background:#e8ecf2}.pg i{display:block;height:100%;background:var(--mint)}
-.flag{color:var(--amberT);font-weight:700}.okf{color:var(--mintT);font-weight:700}
+.flag{color:var(--amberT);font-weight:700}.okf{color:var(--mintT);font-weight:700}.svy{color:var(--vioT);font-weight:700}
 .empty{padding:36px;text-align:center;color:var(--sub)}.note{margin-top:12px;color:var(--sub);font-size:13px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
 .box{padding:18px}.box .d{margin:0 0 12px;color:var(--sub);font-size:13px}
@@ -69,14 +69,14 @@ td small{margin-left:6px;color:var(--sub)}
 #dr{position:fixed;top:0;right:0;bottom:0;z-index:21;width:min(520px,100%);overflow:auto;padding:20px 22px 40px;background:#fff;border-left:1px solid var(--line);box-shadow:-12px 0 40px rgba(15,23,42,.15)}
 .drh{display:flex;align-items:center;gap:10px;margin-bottom:14px}.drh h2{flex:1;margin:0;font-size:20px;overflow-wrap:anywhere}
 .kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-.kv div{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}.kv span{display:block;color:var(--sub);font-size:11px}.kv b{font-size:14px}
+.kv div{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}.kv span{display:block;color:var(--sub);font-size:11px}.kv b{font-size:14px}.kv .wide{grid-column:1/-1}
 .sec{margin:20px 0 8px;color:var(--mintT);font:700 11px var(--mono);letter-spacing:.16em}
 .qg{display:grid;grid-template-columns:88px repeat(5,1fr);gap:4px;align-items:center;margin-top:8px;font-size:12px}
 .qg .c{height:30px;display:grid;place-items:center;border-radius:6px;font:700 12px var(--mono);color:#06291f}.qg .c.r{color:#3d2600}.qg .c.x{background:var(--redT);color:#fff}.qg .c.n{background:#eef1f5;color:var(--sub)}
 .tl{list-style:none;margin:0;padding:0}
 .tl li{position:relative;margin-left:6px;padding:6px 0 6px 20px;border-left:2px solid var(--line);font-size:14px}
 .tl li::before{content:"";position:absolute;left:-6px;top:12px;width:10px;height:10px;border-radius:50%;background:#b8c1cf}
-.tl li.start::before{background:var(--sky)}.tl li.prog::before{background:var(--amber)}.tl li.done::before{background:var(--mint)}.tl li.fail::before{background:var(--red)}
+.tl li.start::before{background:var(--sky)}.tl li.prog::before{background:var(--amber)}.tl li.done::before{background:var(--mint)}.tl li.fail::before{background:var(--red)}.tl li.survey::before{background:var(--vio)}
 .tl li.at{margin:12px 0 2px;padding:0;border:0;color:var(--sub);font-size:12px;font-weight:700}.tl li.at::before{display:none}
 .tl small{margin-left:6px;color:var(--sub)}
 .alert{margin-bottom:8px;padding:12px 14px;border:1px solid var(--amber);border-radius:8px;background:#fff8e6;font-size:13px}.alert.ok{border-color:var(--mint);background:#e9f8f2}
@@ -115,15 +115,15 @@ textarea{width:100%;min-height:76px;padding:10px;border:1px solid #cfd6e0;border
  <section id="vP" role="tabpanel" aria-labelledby="tabP">
   <div class="bar">
    <input id="q" type="search" placeholder="아이디 검색" aria-label="아이디 검색">
-   <button class="chip" type="button" data-f="all"></button><button class="chip" type="button" data-f="done"></button><button class="chip" type="button" data-f="run"></button><button class="chip" type="button" data-f="fail"></button><button class="chip" type="button" data-f="stop"></button><button class="chip" type="button" data-f="chk"></button>
+   <button class="chip" type="button" data-f="all"></button><button class="chip" type="button" data-f="done"></button><button class="chip" type="button" data-f="run"></button><button class="chip" type="button" data-f="fail"></button><button class="chip" type="button" data-f="stop"></button><button class="chip" type="button" data-f="chk"></button><button class="chip" type="button" data-f="srv"></button>
    <select id="sort" aria-label="정렬"><option value="last">최근 활동순</option><option value="done">완료 시각순</option><option value="prog">진행도순</option><option value="id">아이디순</option></select>
   </div>
-  <div class="tbl panel"><table><thead><tr><th>아이디</th><th>상태</th><th>진행</th><th>시도</th><th>완료 시각</th><th>소요</th><th>오답</th><th>비고</th><th>최근 활동</th></tr></thead><tbody id="tb"></tbody></table></div>
-  <p class="note">아이디를 누르면 상세 기록이 열려요. ‘중단’은 진행 중에 50분 넘게 활동이 없는 참가자(창을 닫은 경우)예요.</p>
+  <div class="tbl panel"><table><thead><tr><th>아이디</th><th>상태</th><th>진행</th><th>시도</th><th>완료 시각</th><th>소요</th><th>오답</th><th>설문</th><th>비고</th><th>최근 활동</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <p class="note">아이디를 누르면 상세 기록이 열려요. ‘중단’은 진행 중에 50분 넘게 활동이 없는 참가자(창을 닫은 경우)예요. ‘설문’은 완료 화면의 만족도 조사 링크를 누른 기록이고, 실제 응답 제출 여부는 네이버 폼 결과에서 확인해요.</p>
  </section>
  <section id="vS" role="tabpanel" aria-labelledby="tabS" hidden>
   <div class="grid2">
-   <div class="box panel"><h2>구역별 진행 현황</h2><p class="d">전체 참가자 중 각 구역을 통과한 인원</p><div id="fun"></div></div>
+   <div class="box panel"><h2>구역별 진행 현황</h2><p class="d">전체 참가자 중 각 구역을 통과한 인원과, 만족도 조사 링크를 누른 인원</p><div id="fun"></div></div>
    <div class="box panel"><h2>멈춘 구역</h2><p class="d">실패하거나 중단한 참가자가 마지막으로 머문 구역</p><div id="stopz"></div></div>
   </div>
   <div class="box panel" style="margin-top:12px"><h2>문제별 정답 현황</h2>
@@ -153,8 +153,9 @@ textarea{width:100%;min-height:76px;padding:10px;border:1px solid #cfd6e0;border
 
 <script>
 'use strict';
-const SERVER_URL='https://script.google.com/macros/s/AKfycbzrh-W9T_82uOdn7gdiVMuJci9vp4ncWzoRWE2iXV1m9oniB0JMksqv15yeyRy0Cnw8Zg/exec';   // ★ 게임(PART 6 v2)에 넣은 것과 같은 Apps Script 웹 앱 주소
-const $=id=>document.getElementById(id),LABEL={done:'완료',run:'진행 중',fail:'실패',stop:'중단'},ZONES=['동래읍성','동래시장','온천천','자원봉사센터'];
+/* admin.html v2.2 — v2.1 + 만족도 조사 링크 클릭(설문) 표시 : 요약 카드 · 필터 · 목록 열 · 상세 창 · 시간순 기록 · 통계 · CSV */
+const SERVER_URL='';   // ★ 게임프로그램에 넣은 것과 같은 Apps Script 웹 앱 주소
+const $=id=>document.getElementById(id),LABEL={done:'완료',run:'진행 중',fail:'실패',stop:'중단'},CHIP={all:'전체',chk:'확인 필요',srv:'설문 클릭'},ZONES=['동래읍성','동래시장','온천천','자원봉사센터'];
 const QT=['자원봉사의 자발성','책임감 있는 봉사자','무보수성','비밀유지 의무','해서는 안 되는 행동','자원봉사에 대한 설명','자원봉사의 가장 중요한 가치','봉사자와 지역사회의 성장','과정과 태도 (O/X)','의미와 거리가 먼 것',
  '1365 포털 신청 방법','참여가 어려워졌을 때','봉사활동 선택 기준','업사이클','장애인 지원 봉사','사고 발생 시 먼저 할 일','안전 수칙','안전보다 봉사? (O/X)','사용법을 모르는 도구','자원봉사의 책임'];
 const QS={o:'첫 시도 정답',r:'다시 풀어 정답',x:'못 맞힘','.':'도달 전'};
@@ -184,28 +185,30 @@ function logout(m){KEY='';ss('dn-admin',null);clearInterval(T);T=null;$('auto').
  $('app').hidden=$('tools').hidden=true;$('login').hidden=false;$('pw').value='';$('lmsg').textContent=m||''}
 
 /* ---------- 요약 카드 · 참가자 표 ---------- */
-function render(){const c={all:ROWS.length,done:0,run:0,fail:0,stop:0,chk:0};
- ROWS.forEach(x=>{c[state(x)]++;if(x.flag==='확인 필요')c.chk++});
+function render(){const c={all:ROWS.length,done:0,run:0,fail:0,stop:0,chk:0,srv:0};let sd=0;
+ ROWS.forEach(x=>{c[state(x)]++;if(x.flag==='확인 필요')c.chk++;if(x.survey){c.srv++;if(x.st==='완료')sd++}});
  const m=ROWS.filter(x=>x.st==='완료'&&+x.mins>0).map(x=>+x.mins),avg=m.length?(m.reduce((a,b)=>a+b,0)/m.length).toFixed(1)+'분':'-';
  $('cards').innerHTML=[['','전체 참가자',c.all],['done','완료',c.done],['run','진행 중',c.run],['fail','실패',c.fail],['','중단',c.stop],
-  ['done','완료율',c.all?Math.round(c.done/c.all*100)+'%':'-'],['','평균 소요',avg],['chk','확인 필요',c.chk]]
-  .map(k=>'<div class="card panel '+k[0]+'"><b>'+k[2]+'</b><span>'+k[1]+'</span></div>').join('');
- document.querySelectorAll('.chip').forEach(b=>{const f=b.dataset.f;b.classList.toggle('on',f===F);b.textContent=(f==='all'?'전체':f==='chk'?'확인 필요':LABEL[f])+' '+c[f]});
+  ['done','완료율',c.all?Math.round(c.done/c.all*100)+'%':'-'],['','평균 소요',avg],['chk','확인 필요',c.chk],
+  ['srv','설문 클릭'+(c.done?' · 완료자의 '+Math.round(sd/c.done*100)+'%':''),c.srv,'완료자 '+c.done+'명 중 '+sd+'명이 만족도 조사 링크를 눌렀어요. 실제 응답 수는 네이버 폼 결과에서 확인하세요.']]
+  .map(k=>'<div class="card panel '+k[0]+'"'+(k[3]?' title="'+esc(k[3])+'"':'')+'><b>'+k[2]+'</b><span>'+k[1]+'</span></div>').join('');
+ document.querySelectorAll('.chip').forEach(b=>{const f=b.dataset.f;b.classList.toggle('on',f===F);b.textContent=(CHIP[f]||LABEL[f])+' '+c[f]});
  table();stats()}
 function table(){const q=$('q').value.trim().toLowerCase(),so=$('sort').value;
- const list=ROWS.filter(x=>(F==='all'||(F==='chk'?x.flag==='확인 필요':state(x)===F))&&(!q||String(x.id).toLowerCase().includes(q)));
+ const list=ROWS.filter(x=>(F==='all'||(F==='chk'?x.flag==='확인 필요':F==='srv'?!!x.survey:state(x)===F))&&(!q||String(x.id).toLowerCase().includes(q)));
  list.sort((a,b)=>so==='id'?String(a.id).localeCompare(String(b.id),'ko'):so==='done'?ts(b.doneAt)-ts(a.doneAt):so==='prog'?(+b.solved||0)-(+a.solved||0):ts(b.last)-ts(a.last));
  $('tb').innerHTML=list.length?list.map(x=>{const s=state(x),p=Math.min(20,+x.solved||0),d=x.st==='완료';
   const note=(x.flag==='확인 필요'?'<span class="flag">⚠ 확인 필요</span>':x.flag==='확인 완료'?'<span class="okf">✓ 확인 완료</span>':'')+(x.memo?' <span title="'+esc(x.memo)+'">📝</span>':'');
   return '<tr data-id="'+esc(x.id)+'"><td class="id"><button type="button">'+esc(x.id)+'</button></td><td><span class="st '+s+'">'+LABEL[s]+'</span></td>'+
    '<td><span class="pg"><i style="width:'+p*5+'%"></i></span>'+p+'/20<small>'+esc(x.zone)+'</small></td><td>'+(+x.n||0)+'회</td>'+
-   '<td>'+(d?fd(x.doneAt):'-')+'</td><td>'+(d?esc(x.mins)+'분':'-')+'</td><td>'+(+x.wrong||0)+'회</td><td>'+note+'</td><td>'+fd(x.last)+'</td></tr>'}).join('')
-  :'<tr><td colspan="9" class="empty">'+(ROWS.length?'조건에 맞는 기록이 없어요.':'아직 참가 기록이 없어요.')+'</td></tr>'}
+   '<td>'+(d?fd(x.doneAt):'-')+'</td><td>'+(d?esc(x.mins)+'분':'-')+'</td><td>'+(+x.wrong||0)+'회</td>'+
+   '<td>'+(x.survey?'<span class="svy" title="'+esc(fd(x.survey))+'">✓ 클릭</span>':'-')+'</td><td>'+note+'</td><td>'+fd(x.last)+'</td></tr>'}).join('')
+  :'<tr><td colspan="10" class="empty">'+(ROWS.length?'조건에 맞는 기록이 없어요.':'아직 참가 기록이 없어요.')+'</td></tr>'}
 
 /* ---------- 통계 : 구역별 진행 · 멈춘 구역 · 문제별 정답률 ---------- */
 function stats(){const n=ROWS.length,
   bar=(lab,v,tot,col)=>{const p=tot?Math.round(v/tot*100):0;return '<div class="hb"><span>'+lab+'</span><span class="t"><i style="width:'+p+'%;background:'+col+'"></i></span><em>'+v+'명 · '+p+'%</em></div>'};
- $('fun').innerHTML=n?ZONES.map((z,k)=>bar(z,ROWS.filter(x=>(+x.solved||0)>=5*(k+1)).length,n,'var(--mint)')).join('')+bar('최종 완료',ROWS.filter(x=>x.st==='완료').length,n,'var(--sky)')
+ $('fun').innerHTML=n?ZONES.map((z,k)=>bar(z,ROWS.filter(x=>(+x.solved||0)>=5*(k+1)).length,n,'var(--mint)')).join('')+bar('최종 완료',ROWS.filter(x=>x.st==='완료').length,n,'var(--sky)')+bar('설문 클릭',ROWS.filter(x=>x.survey).length,n,'var(--vio)')
   :'<p class="empty">아직 기록이 없어요.</p>';
  const stp=ROWS.filter(x=>{const s=state(x);return s==='fail'||s==='stop'}),zc=[0,0,0,0];
  stp.forEach(x=>{zc[Math.min(3,Math.floor((+x.solved||0)/5))]++});
@@ -229,7 +232,8 @@ function fill(x,withLog){const s=state(x),d=x.st==='완료';
  $('drId').textContent=x.id;$('drSt').innerHTML='<span class="st '+s+'">'+LABEL[s]+'</span>';
  $('drKv').innerHTML=[['시도',(+x.n||0)+'회'],['진행',Math.min(20,+x.solved||0)+'/20'],['오답',(+x.wrong||0)+'회'],['최초 시작',fd(x.first)],['완료 시각',d?fd(x.doneAt):'-'],
   ['최근 활동',fd(x.last)],['실제 소요',d?esc(x.mins)+'분':'-'],['타이머 사용',d?esc(x.used):'-'],['남은 시간',d?esc(x.left):'-']]
-  .map(k=>'<div><span>'+k[0]+'</span><b>'+k[1]+'</b></div>').join('');
+  .map(k=>'<div><span>'+k[0]+'</span><b>'+k[1]+'</b></div>').join('')+
+  '<div class="wide"><span>만족도 조사</span>'+(x.survey?'<b class="svy">✓ 링크 클릭 · '+fd(x.survey,{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})+'</b>':'<b>'+(d?'아직 누르지 않음':'-')+'</b>')+'</div>';
  $('drFlag').innerHTML=x.flag==='확인 필요'?'<div class="alert">⚠ <b>확인 필요</b> · 5분 미만 완료나 구역 기록 누락처럼 평소와 다른 완료 기록이에요. 아래 시간순 기록을 보고 문제가 없으면 확인 완료로 처리하세요.<div class="row"><button class="btn warn" id="drOk" type="button">확인 완료로 처리</button></div></div>'
   :x.flag==='확인 완료'?'<div class="alert ok">✓ 관리자가 확인 완료한 기록이에요.</div>':'';
  const q=qsOk(x)?x.qs:'';
@@ -243,9 +247,9 @@ async function loadLog(id){const ul=$('drLog');ul.innerHTML='<li class="at">불�
   let h='',n=0,prev=0;
   L.forEach(e=>{const t=ts(e.t),gap=prev&&e.ev!=='start'?Math.round((t-prev)/60000):null;
    if(e.ev==='start'){n++;h+='<li class="at">시도 '+n+' · '+fd(e.t,{year:'numeric',month:'2-digit',day:'2-digit'})+'</li>'}
-   const lab=e.ev==='start'?'▶ 시작':e.ev==='prog'?'◆ '+esc(e.zone||'구역 완료'):e.ev==='done'?'★ 최종 성공':e.ev==='fail'?'✕ 시간 초과':esc(e.ev);
+   const lab=e.ev==='start'?'▶ 시작':e.ev==='prog'?'◆ '+esc(e.zone||'구역 완료'):e.ev==='done'?'★ 최종 성공':e.ev==='fail'?'✕ 시간 초과':e.ev==='survey'?'📋 만족도 조사 링크 열기':esc(e.ev);
    h+='<li class="'+esc(e.ev)+'">'+fd(e.t,{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' '+lab+
-    (e.ev!=='start'?'<small>진행 '+(+e.solved||0)+'/20 · 오답 '+(+e.wrong||0)+'</small>':'')+(gap!=null?'<small>+'+gap+'분</small>':'')+'</li>';prev=t});
+    (e.ev!=='start'&&e.ev!=='survey'?'<small>진행 '+(+e.solved||0)+'/20 · 오답 '+(+e.wrong||0)+'</small>':'')+(gap!=null?'<small>+'+gap+'분</small>':'')+'</li>';prev=t});
   ul.innerHTML=h}
  catch(err){if(CUR===id)ul.innerHTML='<li class="at">⚠ 기록을 불러오지 못했어요. Code.gs v2가 새 버전으로 배포됐는지 확인해 주세요.</li>'}}
 async function markOk(b){if(!CUR)return;const id=CUR;b.disabled=true;
@@ -258,10 +262,10 @@ async function delRec(){if(!CUR)return;const id=CUR;if(!confirm('「'+id+'」 �
  try{const j=await api({act:'del',id});if(!j.ok)throw 0;ROWS=ROWS.filter(x=>x.id!==id);closeDr();render()}
  catch(e){alert('삭제하지 못했어요. 다시 시도해 주세요.')}finally{b.disabled=false}}
 
-/* ---------- CSV (엑셀 한글 깨짐 방지 · Q1~Q20 포함) ---------- */
+/* ---------- CSV (엑셀 한글 깨짐 방지 · 설문 클릭 · Q1~Q20 포함) ---------- */
 function csv(){const f=v=>{const t=ts(v);return t?new Date(t).toLocaleString('ko-KR'):''},q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',SY={o:'○',r:'△',x:'×','.':'-'};
- const H=['아이디','상태','시도','진행(문제)','구역','최초 시작','최근 시작','완료 시각','실제 소요(분)','타이머 사용','남은 시간','오답','확인','메모','최근 활동'].concat(QT.map((t,i)=>'Q'+(i+1)));
- const L=[H.map(q).join(',')].concat(ROWS.map(x=>[x.id,LABEL[state(x)],x.n,x.solved,x.zone,f(x.first),f(x.start),f(x.doneAt),x.mins,x.used,x.left,x.wrong,x.flag,x.memo,f(x.last)]
+ const H=['아이디','상태','시도','진행(문제)','구역','최초 시작','최근 시작','완료 시각','실제 소요(분)','타이머 사용','남은 시간','오답','확인','메모','최근 활동','설문 클릭'].concat(QT.map((t,i)=>'Q'+(i+1)));
+ const L=[H.map(q).join(',')].concat(ROWS.map(x=>[x.id,LABEL[state(x)],x.n,x.solved,x.zone,f(x.first),f(x.start),f(x.doneAt),x.mins,x.used,x.left,x.wrong,x.flag,x.memo,f(x.last),f(x.survey)]
   .concat(QT.map((t,i)=>qsOk(x)?SY[x.qs.charAt(i)]:'')).map(q).join(',')));
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+L.join('\r\n')],{type:'text/csv;charset=utf-8'}));
  a.download='참가기록_'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
